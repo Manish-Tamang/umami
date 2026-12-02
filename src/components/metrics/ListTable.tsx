@@ -7,8 +7,9 @@ import { Empty } from '@/components/common/Empty';
 import { useMessages, useMobile } from '@/components/hooks';
 import { useReducedMotion } from '@/components/hooks/useReducedMotion';
 import { formatLongNumber } from '@/lib/format';
+import styles from './ListTable.module.css';
 
-const ITEM_SIZE = 30;
+const ITEM_SIZE = 44;
 
 interface ListData {
   label: string;
@@ -18,7 +19,7 @@ interface ListData {
 
 export interface ListTableProps {
   data?: ListData[];
-  title?: string;
+  title?: ReactNode;
   metric?: string;
   className?: string;
   renderLabel?: (data: ListData, index: number) => ReactNode;
@@ -73,11 +74,12 @@ export function ListTable({
       <Grid
         alignItems="center"
         justifyContent="space-between"
-        paddingLeft="2"
-        columns={'1fr 100px'}
+        paddingX="3"
+        columns={showPercentage ? '1fr 100px 50px' : '1fr 100px'}
+        gap
       >
-        <Text weight="bold">{title}</Text>
-        <Text weight="bold" align="center">
+        <Text color="muted">{title}</Text>
+        <Text color="muted" align="right">
           {metric}
         </Text>
       </Grid>
@@ -128,40 +130,33 @@ const AnimatedRow = ({
 
   return (
     <Grid
-      columns={showPercentage ? '1fr 50px 50px' : '1fr 100px'}
-      paddingLeft="2"
+      columns={showPercentage ? '1fr 100px 50px' : '1fr 100px'}
+      paddingX="3"
       alignItems="center"
       borderRadius
       gap
-      hover={{ backgroundColor: 'surface-sunken' }}
+      position="relative"
+      className={styles.row}
     >
-      <Row alignItems="center">
+      <AnimatedDiv
+        className={styles.bar}
+        style={{ width: animate ? widthText : `${percent?.toFixed?.(0)}%` }}
+      />
+      <Row alignItems="center" className={styles.cell}>
         <Text truncate={true} style={{ maxWidth: isPhone ? '200px' : '400px' }}>
           {label}
         </Text>
       </Row>
-      <Row
-        alignItems="center"
-        height="30px"
-        justifyContent={showPercentage ? 'flex-end' : 'center'}
-      >
+      <Row alignItems="center" height="40px" justifyContent="flex-end" className={styles.cell}>
         {change}
-        <Text weight="bold">
+        <Text>
           <AnimatedDiv title={String(value)}>
             {animate ? yText : formatCount ? formatCount(y) : formatLongNumber(y)}
           </AnimatedDiv>
         </Text>
       </Row>
       {showPercentage && (
-        <Row
-          alignItems="center"
-          justifyContent="flex-start"
-          position="relative"
-          border="left"
-          borderColor="strong"
-          color="muted"
-          paddingLeft="3"
-        >
+        <Row alignItems="center" justifyContent="flex-end" color="muted" className={styles.cell}>
           <AnimatedDiv>{animate ? widthText : `${percent?.toFixed?.(0)}%`}</AnimatedDiv>
         </Row>
       )}
