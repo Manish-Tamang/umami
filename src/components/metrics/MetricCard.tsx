@@ -90,12 +90,16 @@ export const MetricCard = ({
       paddingY="4"
       borderRadius={bordered ? true : undefined}
       backgroundColor={bordered ? 'surface' : undefined}
-      border={bordered ? true : undefined}
-      gap="2"
+      gap="1"
     >
+      <Text size="5xl" weight="light" wrap="nowrap" className={styles.value}>
+        <AnimatedDiv title={value?.toString()}>
+          {reducedMotion ? formatValue(x) : valueText}
+        </AnimatedDiv>
+      </Text>
       {showLabel && (
         <Row justifyContent="space-between" alignItems="center">
-          <Text weight="bold" wrap="nowrap">
+          <Text color="muted" wrap="nowrap">
             {label}
           </Text>
           {tooltip && (
@@ -112,11 +116,6 @@ export const MetricCard = ({
           )}
         </Row>
       )}
-      <Text size="4xl" weight="bold" wrap="nowrap">
-        <AnimatedDiv title={value?.toString()}>
-          {reducedMotion ? formatValue(x) : valueText}
-        </AnimatedDiv>
-      </Text>
       {showChange && (
         <ChangeLabel value={change} title={formatValue(change)} reverseColors={reverseColors}>
           <AnimatedDiv>{reducedMotion ? `${Math.abs(~~p)}%` : pctText}</AnimatedDiv>
