@@ -7,8 +7,19 @@
 [data-theme="light"],
 [data-theme="dark"],
 .dark {
-  --zen-primary: oklch(62.3% 0.214 259.815);
+  --zen-primary: oklch(66% 0.17 285);
   --zen-primary-fg: oklch(98.5% 0 0);
+}
+
+[data-theme="dark"],
+.dark {
+  --zen-surface-raised: #1a1a1a;
+  --zen-surface: #0d0d0d;
+  --zen-surface-sunken: #1c1c1e;
+  --zen-border: #232325;
+  --zen-border-muted: #1c1c1e;
+  --zen-border-strong: #333336;
+  --zen-fg-muted: #9a9aa0;
 }
 
 /* Zen's rem-based typography and spacing assume the browser's default root size. */
