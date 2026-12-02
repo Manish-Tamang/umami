@@ -1,116 +1,120 @@
-import { Grid, Heading, Row, Tab, TabList, TabPanel, Tabs } from '@umami/react-zen';
+import { Grid, Row } from '@umami/react-zen';
+import { useState } from 'react';
 import { GridRow } from '@/components/common/GridRow';
 import { Panel } from '@/components/common/Panel';
 import { useMessages, useMobile } from '@/components/hooks';
 import { MetricsTable } from '@/components/metrics/MetricsTable';
 import { WeeklyTraffic } from '@/components/metrics/WeeklyTraffic';
 import { WorldMap } from '@/components/metrics/WorldMap';
+import styles from './WebsitePanels.module.css';
+
+interface PanelTab {
+  id: string;
+  label: string;
+}
+
+function TabbedMetricsPanel({
+  websiteId,
+  tabs,
+  metric,
+}: {
+  websiteId: string;
+  tabs: PanelTab[];
+  metric: string;
+}) {
+  const [selected, setSelected] = useState(tabs[0].id);
+
+  const title = (
+    <Row gap="3" alignItems="center" role="tablist">
+      {tabs.map(({ id, label }) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          aria-selected={id === selected}
+          className={styles.tab}
+          onClick={() => setSelected(id)}
+        >
+          {label}
+        </button>
+      ))}
+    </Row>
+  );
+
+  return (
+    <Panel paddingX={{ base: '2', md: '3' }} paddingY="4">
+      <MetricsTable
+        key={selected}
+        websiteId={websiteId}
+        type={selected}
+        title={title}
+        metric={metric}
+        limit={10}
+        showMore={true}
+      />
+    </Panel>
+  );
+}
 
 export function WebsitePanels({ websiteId }: { websiteId: string }) {
   const { t, labels } = useMessages();
-  const tableProps = {
-    websiteId,
-    limit: 10,
-    allowDownload: false,
-    showMore: true,
-    metric: t(labels.visitors),
-  };
-  const rowProps = { minHeight: '570px' };
   const { isMobile } = useMobile();
+  const metric = t(labels.visitors);
 
   return (
     <Grid gap="3">
-      <GridRow layout="two" {...rowProps}>
-        <Panel>
-          <Heading size="2xl">{t(labels.pages)}</Heading>
-          <Tabs>
-            <TabList>
-              <Tab id="path">{t(labels.path)}</Tab>
-              <Tab id="fullPath">{t(labels.url)}</Tab>
-              <Tab id="entry">{t(labels.entry)}</Tab>
-              <Tab id="exit">{t(labels.exit)}</Tab>
-            </TabList>
-            <TabPanel id="path">
-              <MetricsTable type="path" title={t(labels.path)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="fullPath">
-              <MetricsTable type="fullPath" title={t(labels.url)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="entry">
-              <MetricsTable type="entry" title={t(labels.path)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="exit">
-              <MetricsTable type="exit" title={t(labels.path)} {...tableProps} />
-            </TabPanel>
-          </Tabs>
-        </Panel>
-        <Panel>
-          <Heading size="2xl">{t(labels.sources)}</Heading>
-          <Tabs>
-            <TabList>
-              <Tab id="referrer">{t(labels.referrers)}</Tab>
-              <Tab id="channel">{t(labels.channels)}</Tab>
-            </TabList>
-            <TabPanel id="referrer">
-              <MetricsTable type="referrer" title={t(labels.referrer)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="channel">
-              <MetricsTable type="channel" title={t(labels.channel)} {...tableProps} />
-            </TabPanel>
-          </Tabs>
-        </Panel>
+      <GridRow layout="two">
+        <TabbedMetricsPanel
+          websiteId={websiteId}
+          metric={metric}
+          tabs={[
+            { id: 'path', label: t(labels.pages) },
+            { id: 'fullPath', label: t(labels.url) },
+            { id: 'entry', label: t(labels.entry) },
+            { id: 'exit', label: t(labels.exit) },
+          ]}
+        />
+        <TabbedMetricsPanel
+          websiteId={websiteId}
+          metric={metric}
+          tabs={[
+            { id: 'referrer', label: t(labels.referrers) },
+            { id: 'channel', label: t(labels.channels) },
+          ]}
+        />
       </GridRow>
 
-      <GridRow layout="two" {...rowProps}>
-        <Panel>
-          <Heading size="2xl">{t(labels.environment)}</Heading>
-          <Tabs>
-            <TabList>
-              <Tab id="browser">{t(labels.browsers)}</Tab>
-              <Tab id="os">{t(labels.os)}</Tab>
-              <Tab id="device">{t(labels.devices)}</Tab>
-            </TabList>
-            <TabPanel id="browser">
-              <MetricsTable type="browser" title={t(labels.browser)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="os">
-              <MetricsTable type="os" title={t(labels.os)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="device">
-              <MetricsTable type="device" title={t(labels.device)} {...tableProps} />
-            </TabPanel>
-          </Tabs>
-        </Panel>
-
-        <Panel>
-          <Heading size="2xl">{t(labels.location)}</Heading>
-          <Tabs>
-            <TabList>
-              <Tab id="country">{t(labels.countries)}</Tab>
-              <Tab id="region">{t(labels.regions)}</Tab>
-              <Tab id="city">{t(labels.cities)}</Tab>
-            </TabList>
-            <TabPanel id="country">
-              <MetricsTable type="country" title={t(labels.country)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="region">
-              <MetricsTable type="region" title={t(labels.region)} {...tableProps} />
-            </TabPanel>
-            <TabPanel id="city">
-              <MetricsTable type="city" title={t(labels.city)} {...tableProps} />
-            </TabPanel>
-          </Tabs>
-        </Panel>
+      <GridRow layout="three">
+        <TabbedMetricsPanel
+          websiteId={websiteId}
+          metric={metric}
+          tabs={[
+            { id: 'device', label: t(labels.devices) },
+            { id: 'os', label: t(labels.os) },
+          ]}
+        />
+        <TabbedMetricsPanel
+          websiteId={websiteId}
+          metric={metric}
+          tabs={[{ id: 'browser', label: t(labels.browsers) }]}
+        />
+        <TabbedMetricsPanel
+          websiteId={websiteId}
+          metric={metric}
+          tabs={[
+            { id: 'country', label: t(labels.countries) },
+            { id: 'region', label: t(labels.regions) },
+            { id: 'city', label: t(labels.cities) },
+          ]}
+        />
       </GridRow>
 
-      <GridRow layout="two-one" {...rowProps}>
+      <GridRow layout="two-one">
         <Panel paddingX="0" paddingY="0" style={{ gridColumn: isMobile ? 'span 1' : 'span 2' }}>
           <WorldMap websiteId={websiteId} />
         </Panel>
 
-        <Panel>
-          <Heading size="2xl">{t(labels.traffic)}</Heading>
-          <Row border="bottom" marginBottom="4" />
+        <Panel title={t(labels.traffic)}>
           <WeeklyTraffic websiteId={websiteId} />
         </Panel>
       </GridRow>
