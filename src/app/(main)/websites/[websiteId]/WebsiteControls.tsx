@@ -29,18 +29,18 @@ export function WebsiteControls({
 
   return (
     <Column gap>
-      <Grid columns={{ base: '1fr', md: 'auto 1fr' }} gap>
-        <Row alignItems="center" justifyContent="flex-start" gap="4">
-          {showFilter && (
-            <WebsiteFilterButton websiteId={websiteId} allowBounceFilter={allowBounceFilter} />
-          )}
-        </Row>
-        <Row alignItems="center" justifyContent={{ base: 'flex-start', md: 'flex-end' }}>
+      <Grid columns={{ base: '1fr', md: '1fr auto' }} gap>
+        <Row alignItems="center" justifyContent="flex-start" gap="2">
           {allowDateFilter && (
             <WebsiteDateFilter websiteId={websiteId} allowCompare={allowCompare} />
           )}
           {allowDownload && <ExportButton websiteId={websiteId} />}
           {allowMonthFilter && <MonthFilter />}
+        </Row>
+        <Row alignItems="center" justifyContent={{ base: 'flex-start', md: 'flex-end' }} gap="4">
+          {showFilter && (
+            <WebsiteFilterButton websiteId={websiteId} allowBounceFilter={allowBounceFilter} />
+          )}
         </Row>
       </Grid>
       {showFilter && <FilterBar websiteId={websiteId} />}
