@@ -1,0 +1,26 @@
+.tab {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--zen-fg-muted);
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+
+.tab:hover {
+  color: var(--zen-fg);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--zen-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--zen-primary);
+  text-decoration-thickness: 2px;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--zen-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
