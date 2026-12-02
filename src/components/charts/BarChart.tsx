@@ -154,7 +154,8 @@ function BarChartComponent({
             color: colors.chart.line,
           },
           border: {
-            color: colors.chart.line,
+            display: false,
+            dash: [2, 4],
           },
           ticks: {
             color: colors.chart.text,
