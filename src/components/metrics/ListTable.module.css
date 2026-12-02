@@ -1,0 +1,19 @@
+.row {
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background-color: var(--zen-surface-sunken);
+  pointer-events: none;
+}
+
+.row:hover .bar {
+  background-color: var(--zen-interactive-bg-hover);
+}
+
+.cell {
+  position: relative;
+}
