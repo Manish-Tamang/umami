@@ -244,15 +244,15 @@ export const ROLE_PERMISSIONS = {
 
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
+    primary: '#7c6cf0',
     text: '#838383',
     line: '#d9d9d9',
     fill: '#f9f9f9',
   },
   dark: {
-    primary: '#2680eb',
-    text: '#7b7b7b',
-    line: '#3a3a3a',
+    primary: '#9d8ff5',
+    text: '#8a8a90',
+    line: '#2a2a2d',
     fill: '#191919',
   },
 } as const;
