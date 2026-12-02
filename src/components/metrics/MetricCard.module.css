@@ -31,3 +31,8 @@
   align-items: center;
   height: 0;
 }
+
+.value {
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
