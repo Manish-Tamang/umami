@@ -52,8 +52,7 @@ export function Panel({
     <Column
       paddingY="6"
       paddingX={{ base: '3', md: '6' }}
-      border
-      borderRadius
+      borderRadius="lg"
       backgroundColor="surface"
       position="relative"
       gap
