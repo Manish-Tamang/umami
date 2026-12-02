@@ -78,11 +78,11 @@ export function MetricsTable({
       error={error}
       minHeight="400px"
     >
-      <Grid padding="2">
+      <Grid padding="2" rows="1fr auto" height="100%">
         {data && <ListTable {...props} data={filteredData} renderLabel={renderLabel} />}
         {showMore && limit && (
-          <Row justifyContent="center" alignItems="flex-end" paddingTop="4">
-            <LinkButton href={updateParams({ view: type })} variant="quiet">
+          <Row justifyContent="flex-end" alignItems="flex-end" paddingTop="4">
+            <LinkButton href={updateParams({ view: type })} size="sm">
               <IconLabel icon={<Maximize />}>{t(labels.more)}</IconLabel>
             </LinkButton>
           </Row>
